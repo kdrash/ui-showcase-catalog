@@ -122,4 +122,20 @@ export const landingDemos: DemoEntry[] = [
     height: 480,
     wide: true,
   },
+  {
+    id: 'one-screen-index',
+    title: 'One-Screen Index',
+    description:
+      '個人サイト全体をスクロールなしの1画面に収めたレイアウト。左に名前と黒い連絡先カード、右の5行のインデックスがホバー・クリック・↑↓キーでその場で開き、開いた行の背後に巨大な白抜き数字が出る。最初の操作までは6秒ごとに自動で次の行へ進む。',
+    category: 'landing',
+    styles: ['editorial', 'paper'],
+    tech: ['react', 'css'],
+    prompt:
+      '個人サイト(AIコンサルタント)を1画面・スクロールなしで見せるランディングを作ってください。生成り色 #efebe2 の紙の背景・墨色 #111110 の文字・朱色 #ff4b1f のアクセント、見出しは Instrument Serif(イタリックを混ぜる)、本文は Inter Tight、ラベルは JetBrains Mono の字間広めの大文字。ルート要素に container-type:size を付け、@container (min-width:700px) and (min-height:420px) のときだけ「1画面モード」にします:高さ 100cqh の grid を minmax(0,5fr) minmax(0,7fr) の2列にし、左列は縦flexでロゴ「NH.」(朱色の点)、朱色の肩書き、font-size min(10.2cqw,19cqh)・行間 .86 の2行の巨大な名前(2行目イタリック)、一行の紹介文、margin-top:auto で下端に寄せた黒い連絡先カード(EMAIL/LINKEDIN/GITHUB の行)。右列は上下を1pxの墨色罫線で区切った5行のインデックス(番号・セリフ体の題・小さな分類ラベル・45°回転した矢印)。行は flex:0 0 auto、開いた行だけ flex:1 1 0 で残りの高さを全部もらい(flex-grow を .6s cubic-bezier(.6,0,.2,1) で遷移)、題の font-size が clamp(22px,3.5cqh,32px) から clamp(32px,min(6.6cqh,4.4cqw),62px) に拡大、本文は grid-template-rows 0fr→1fr で開いて少し遅れてフェードイン、行の右下に min(40cqh,24cqw) の白抜き数字(color:transparent、-webkit-text-stroke:1px、opacity .16)がせり上がります。行は pointermove(マウスのみ、切り替え後420msはロック)・クリック・↑↓キーで開き、最初の操作までは6秒ごとに自動で次の行へ進み、その間は開いた行の上端に朱色の2pxの線が scaleX 0→1 で6秒かけて伸びます。高さ640px以下では見出しを15.5cqh に抑えフッターを隠して左列を詰め、幅900px未満では分類ラベルを隠します。コンテナが幅700px未満か高さ420px未満なら、全行を開いた短い縦スクロール(デモ内のスクロール容器)にして連絡先カードを最後に置きます。読み込み時は名前がマスクから translateY(105%)→0 でせり上がり、他の要素と行が順にフェードイン。prefers-reduced-motion では遷移と自動送りを止めます。',
+    file: 'landing/OneScreenIndex.tsx',
+    component: lazy(() => import('./OneScreenIndex').then((m) => ({ default: m.OneScreenIndex }))),
+    height: 560,
+    wide: true,
+    added: '2026-12-02',
+  },
 ]
