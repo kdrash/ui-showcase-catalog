@@ -1,0 +1,93 @@
+.claude-tonights-hand { --ink: #171b46; --ivory: #efe1b6; --amber: #f0902a; position: absolute; inset: 0; overflow: hidden; background: #07081a; color: var(--ivory); font-family: 'Noto Serif CJK JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+.claude-tonights-hand *, .claude-tonights-hand *::before, .claude-tonights-hand *::after { box-sizing: border-box; }
+.claude-tonights-hand .th-css, .claude-tonights-hand .th-gl { position: absolute; inset: 0; }
+.claude-tonights-hand .th-gl { pointer-events: none; }
+.claude-tonights-hand .th-gl canvas { display: block; }
+.claude-tonights-hand button { font: inherit; color: inherit; cursor: pointer; }
+.claude-tonights-hand kbd { display: inline-grid; place-items: center; min-width: 22px; height: 21px; margin: 0 2px; padding: 0 6px; border-radius: 5px; border: 1.5px solid currentColor; font: 700 11px/1 ui-sans-serif, system-ui, sans-serif; opacity: .75; }
+
+/* ---------- 上: 誌名と道具 ---------- */
+.claude-tonights-hand .th-head { position: absolute; left: 0; right: 0; top: 0; z-index: 3; display: flex; align-items: flex-start; justify-content: space-between; padding: 18px 22px; pointer-events: none; transition: opacity .4s; }
+.claude-tonights-hand .th-head > * { pointer-events: auto; }
+.claude-tonights-hand .th-mag { margin: 0; font-size: 21px; font-weight: 900; letter-spacing: .14em; }
+.claude-tonights-hand .th-mag span { margin-left: 14px; padding: 2px 10px; border-radius: 3px; background: var(--amber); color: var(--ink); font-size: 13px; letter-spacing: .1em; vertical-align: 2px; }
+.claude-tonights-hand .th-tools { display: flex; gap: 10px; align-items: center; }
+.claude-tonights-hand .th-tools button { height: 34px; padding: 0 14px; border-radius: 99px; border: 1.5px solid rgba(239, 225, 182, .5); background: rgba(10, 12, 34, .6); font-size: 13px; transition: transform .25s cubic-bezier(.2, 2, .4, 1), background .2s; }
+.claude-tonights-hand .th-tools button:hover { transform: translateY(-2px); background: rgba(239, 225, 182, .14); }
+.claude-tonights-hand .th-tools .th-sound { width: 34px; padding: 0; display: grid; place-items: center; }
+
+/* ---------- 一言 (いま起きたこと・できないことの理由) ---------- */
+.claude-tonights-hand .th-msg { position: absolute; left: 22px; top: 60px; z-index: 3; max-width: min(520px, calc(100% - 44px)); margin: 0; padding: 7px 14px 8px; border-left: 4px solid var(--amber); background: rgba(10, 12, 34, .72); font-size: 15px; line-height: 1.6; pointer-events: none; animation: th-msg .45s cubic-bezier(.2, 1.5, .4, 1) both; transition: opacity .3s; }
+.claude-tonights-hand .th-msg.warn { border-color: #ff6a55; color: #ffd9d2; }
+@keyframes th-msg { from { opacity: 0; transform: translateX(-16px); } }
+
+/* ---------- 下: 引く・読む ---------- */
+.claude-tonights-hand .th-btn { position: absolute; bottom: 18px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; max-width: 214px; padding: 10px 16px 11px; border-radius: 12px; border: 2px solid var(--ivory); background: rgba(10, 12, 34, .82); text-align: left; transition: transform .28s cubic-bezier(.2, 2, .4, 1), box-shadow .2s, opacity .3s; box-shadow: 0 5px 0 rgba(0, 0, 0, .5); }
+.claude-tonights-hand .th-draw { left: 20px; }
+.claude-tonights-hand .th-read { right: 20px; }
+.claude-tonights-hand .th-btn b { font-size: 17px; font-weight: 900; letter-spacing: .08em; }
+.claude-tonights-hand .th-btn small { font-size: 12px; line-height: 1.5; opacity: .85; }
+.claude-tonights-hand .th-btn:hover:not(:disabled) { transform: translateY(-3px); box-shadow: 0 8px 0 rgba(0, 0, 0, .5); }
+.claude-tonights-hand .th-btn:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+.claude-tonights-hand .th-btn:disabled { opacity: .4; cursor: default; }
+.claude-tonights-hand .th-read:not(:disabled) { background: var(--ivory); color: var(--ink); }
+.claude-tonights-hand .th-btn:focus-visible, .claude-tonights-hand .th-tools button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.claude-tonights-hand .th-keys { position: absolute; left: 22px; bottom: 92px; z-index: 3; margin: 0; display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; opacity: .8; pointer-events: none; }
+.claude-tonights-hand .th-keys span { display: flex; align-items: center; gap: 3px; }
+.claude-tonights-hand .th-end { position: absolute; left: 50%; top: 42%; z-index: 4; transform: translate(-50%, -50%); padding: 22px 30px; border: 2px solid var(--ivory); border-radius: 14px; background: rgba(10, 12, 34, .9); text-align: center; animation: th-msg .5s cubic-bezier(.2, 1.5, .4, 1) both; }
+.claude-tonights-hand .th-end p { margin: 0 0 14px; font-size: 18px; }
+.claude-tonights-hand .th-end button { padding: 9px 22px; border-radius: 99px; border: 0; background: var(--ivory); color: var(--ink); font-weight: 900; }
+
+/* ---------- 紙面 (カードの縁から開く 1 枚の紙の上の DOM) ---------- */
+.claude-tonights-hand .th-page { backface-visibility: hidden; overflow: hidden; background: #f3e8c6; color: var(--ink); border-radius: 0 18px 18px 0; user-select: text; }
+.claude-tonights-hand.is-narrow .th-page { border-radius: 0 0 16px 16px; }
+.claude-tonights-hand .th-page::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 34px; background: linear-gradient(90deg, rgba(23, 27, 70, .22), transparent); pointer-events: none; z-index: 1; }
+.claude-tonights-hand.is-narrow .th-page::before { left: 0; right: 0; bottom: auto; width: auto; height: 30px; background: linear-gradient(180deg, rgba(23, 27, 70, .22), transparent); }
+.claude-tonights-hand .th-article { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 26px 28px 20px 34px; overflow-y: auto; scrollbar-width: thin; }
+.claude-tonights-hand .th-article > * { opacity: 0; transform: translateY(12px); transition: opacity .45s, transform .55s cubic-bezier(.2, 1.3, .3, 1); }
+.claude-tonights-hand .th-page[data-open='1'] .th-article > * { opacity: 1; transform: none; }
+.claude-tonights-hand .th-page[data-open='1'] .th-article > :nth-child(2) { transition-delay: .06s; }
+.claude-tonights-hand .th-page[data-open='1'] .th-article > :nth-child(3) { transition-delay: .12s; }
+.claude-tonights-hand .th-page[data-open='1'] .th-article > :nth-child(n+4) { transition-delay: .18s; }
+.claude-tonights-hand .th-kicker { margin: 0; font-size: 12px; letter-spacing: .08em; color: #6b5320; }
+.claude-tonights-hand .th-kicker span { margin-right: 10px; padding: 1px 8px; background: var(--ink); color: var(--ivory); font-weight: 700; }
+.claude-tonights-hand .th-article h2 { margin: 10px 0 10px; font-size: 27px; font-weight: 900; line-height: 1.35; letter-spacing: .02em; }
+.claude-tonights-hand .th-lead { margin: 0 0 12px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-size: 14.5px; font-weight: 700; line-height: 1.75; }
+.claude-tonights-hand .th-body { margin: 0 0 10px; font-size: 14px; line-height: 1.9; text-align: justify; }
+.claude-tonights-hand .th-body:first-of-type::first-letter { font-size: 2.6em; font-weight: 900; float: left; line-height: 1; margin: 4px 6px 0 0; color: #c8641a; }
+.claude-tonights-hand .th-article-actions { margin-top: auto; padding-top: 10px; display: flex; gap: 8px; position: sticky; bottom: 0; background: linear-gradient(180deg, rgba(243, 232, 198, 0), #f3e8c6 30%); }
+.claude-tonights-hand .th-article-actions button { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 9px; border: 2px solid var(--ink); background: transparent; font-size: 14px; font-weight: 700; transition: transform .25s cubic-bezier(.2, 2, .4, 1); }
+.claude-tonights-hand .th-article-actions button:hover { transform: translateY(-2px); }
+.claude-tonights-hand .th-article-actions button:active { transform: scale(.94); }
+.claude-tonights-hand .th-article-actions .go { background: var(--ink); color: var(--ivory); }
+.claude-tonights-hand .th-article-actions button:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* ---------- 縦持ち: 下は手札のために空け、引くのは山札を直接たたく ---------- */
+.claude-tonights-hand.is-narrow .th-head { padding: 4px 10px; align-items: center; }
+.claude-tonights-hand.is-narrow .th-mag { font-size: 15px; }
+.claude-tonights-hand.is-narrow .th-mag span { margin-left: 8px; font-size: 11px; }
+.claude-tonights-hand.is-narrow .th-tools { gap: 6px; }
+.claude-tonights-hand.is-narrow .th-tools button { height: 44px; padding: 0 12px; font-size: 12.5px; }
+.claude-tonights-hand.is-narrow .th-tools .th-sound { width: 44px; }
+.claude-tonights-hand.is-narrow .th-msg { left: 10px; top: 52px; max-width: calc(100% - 20px); font-size: 12px; line-height: 1.4; padding: 3px 10px 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.claude-tonights-hand.is-narrow .th-draw { display: none; }
+.claude-tonights-hand.is-narrow .th-read { right: 8px; bottom: auto; top: 67.5%; min-height: 44px; max-width: 62%; padding: 7px 14px 8px; border-radius: 99px; flex-direction: row; align-items: center; gap: 8px; }
+.claude-tonights-hand.is-narrow .th-read b { font-size: 14px; white-space: nowrap; }
+.claude-tonights-hand.is-narrow .th-read small { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.claude-tonights-hand.is-narrow .th-read:disabled { opacity: .55; border-style: dashed; }
+.claude-tonights-hand.is-narrow .th-article { padding: 18px 18px 14px 20px; }
+.claude-tonights-hand.is-narrow .th-article h2 { font-size: 22px; }
+.claude-tonights-hand.is-narrow .th-article-actions button { min-height: 44px; padding: 8px 16px; }
+.claude-tonights-hand.is-narrow .th-end { width: calc(100% - 40px); }
+.claude-tonights-hand.is-narrow .th-end button { min-height: 44px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .claude-tonights-hand .th-msg, .claude-tonights-hand .th-end { animation: none; }
+  .claude-tonights-hand .th-article > *, .claude-tonights-hand .th-btn, .claude-tonights-hand .th-tools button { transition: none; }
+}
+
+.claude-tonights-hand.is-reading .th-head, .claude-tonights-hand.is-reading .th-btn:disabled, .claude-tonights-hand.is-reading .th-btn, .claude-tonights-hand.is-reading .th-msg, .claude-tonights-hand.is-reading .th-keys { opacity: 0; pointer-events: none; }
+
+.claude-tonights-hand { overscroll-behavior: none; }
+
+.claude-tonights-hand .th-keys .is-new { color: var(--amber); animation: th-msg .4s cubic-bezier(.2, 1.6, .4, 1) both; }

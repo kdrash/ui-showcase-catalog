@@ -28,6 +28,7 @@ export const CATEGORIES: Record<CategoryId, { label: string; emoji: string; desc
   creative: { label: 'クリエイティブ・サウンド', emoji: '🎛️', description: '2D物理・ジェネラティブアート・シンセ/シーケンサー・描画ツール' },
   retro: { label: 'レトロOS・ゲーム風', emoji: '💾', description: 'Windows 98 / XP / 7、Mac、8bit、ガラケー、ターミナル風' },
   game: { label: 'ゲームUI', emoji: '🎮', description: '有名ゲームを思わせる画面遷移・バトル画面・HUD・メニュー・ガチャ演出（キャラクターや素材はすべてオリジナル）' },
+  'game-web': { label: 'ゲームの仕組み × Web', emoji: '🧩', description: '照準が跳ぶ3Dメニュー・長押しで確定・生きたカーソル・手札と山札など、ゲームUIの仕組みでWebの用事（プロフィール・メール・動画一覧・サポート窓口）を動かす' },
   style: { label: 'デザインスタイル比較', emoji: '🎨', description: '同じUIを異なるデザイン言語で表現' },
   'art-direction': { label: 'アートディレクション', emoji: '🖼️', description: '構図・図版・書体で、ページやポスターの世界観をつくる' },
   'japanese-type': { label: '日本語タイポグラフィ・組版', emoji: '📖', description: '縦横混植・ルビ・段組みを誌面や広告に落とし込む' },

@@ -27,6 +27,7 @@ export const englishCategories = {
   chart: ['Charts & Visualization', 'Charts, maps, globes, and heatmaps with D3, ECharts, and Chart.js'],
   creative: ['Creative Coding & Sound', '2D physics, generative art, synths, sequencers, and drawing tools'],
   retro: ['Retro OS & Games', 'Classic Windows and Mac, 8-bit consoles, flip phones, and terminals'],
+  'game-web': ['Game Mechanics × Web', 'Everyday web tasks such as profiles, email, video lists, and support desks, driven by game UI mechanics: 3D menus with a snapping reticle, hold-to-confirm, a living cursor, and a hand and deck of cards'],
   game: ['Game UI', 'Transitions, battle screens, HUDs, menus, and summon effects inspired by well-known games, with original characters and assets'],
   style: ['Design Style Comparisons', 'The same interface expressed in different visual styles'],
   'art-direction': ['Art Direction', 'Give pages and posters a distinct look through composition, imagery, and type'],

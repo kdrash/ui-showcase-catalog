@@ -28,6 +28,7 @@ export type CategoryId =
   | 'creative'
   | 'retro'
   | 'game'
+  | 'game-web'
   | 'style'
   | 'art-direction'
   | 'japanese-type'
